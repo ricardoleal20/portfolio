@@ -1,8 +1,13 @@
 # Ignore DS STORE FILES
 *.db
 *.py[cod]
+.DS_Store
 .DS_STORE
 .vscode
 .web
 __pycache__/
 assets/external/
+
+# Node / Bun
+node_modules/
+dist/

@@ -7,7 +7,8 @@ export interface Project {
   intro: string;
   parts: [heading: string, description: string][];
   stack: string;
-  url?: string;
+  github?: string;
+  website?: string;
   link?: [label: string, url: string];
 }
 

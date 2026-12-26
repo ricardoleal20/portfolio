@@ -159,7 +159,7 @@ button {
 .email-row,
 .actions,
 .paper-links,
-.detail-links,
+.paper-links > div,
 .footer-contact,
 .footer-base {
   display: flex;
@@ -626,14 +626,28 @@ h3 {
   margin: 1.15rem 0;
   font-size: 1.1rem;
 }
-.paper-links,
-.detail-links,
 .socials {
   gap: 1.7rem;
   flex-wrap: wrap;
 }
+.paper-doi {
+  display: inline-block;
+  margin-top: 0.85rem;
+  color: var(--blue);
+  font: 0.875rem/1.5 Mono, monospace;
+  overflow-wrap: anywhere;
+}
+.paper-figure {
+  display: block;
+}
 .paper-links {
-  margin-top: 1.75rem;
+  margin-top: 1.6rem;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.35rem;
+}
+.paper-links > div {
+  gap: 1.35rem;
+  flex-wrap: wrap;
 }
 .paper-links .icon,
 .copy .icon {
@@ -655,6 +669,7 @@ figure img {
   mix-blend-mode: screen;
 }
 figcaption {
+  text-wrap: balance;
   text-align: center;
   margin-top: 0.75rem;
 }
@@ -686,7 +701,17 @@ footer {
   background: var(--layer);
 }
 .footer-contact {
-  padding: 4.5rem 0;
+  padding: 2.75rem 0;
+}
+.footer-contact h2 {
+  font-size: clamp(1.375rem, 1.8vw, 1.65rem);
+  letter-spacing: -0.04em;
+}
+.footer-contact .email-row {
+  margin-top: 0.45rem;
+}
+.footer-contact .contact-email {
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
 }
 .email-row {
   gap: 1rem;
@@ -756,8 +781,37 @@ dialog[open] {
 #contact-dialog {
   padding: clamp(1.5rem, 3.25vw, 3.2rem);
 }
-.detail-content h2 {
-  margin: 0.7rem 0 1.1rem;
+.detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-right: 2.75rem;
+}
+.detail-heading .project-icon {
+  flex: none;
+  width: 3.75rem;
+}
+.detail-heading h2 {
+  margin-bottom: 0.3rem;
+  font-size: 2.25rem;
+}
+.project-resources {
+  padding-block: 0.35rem;
+  margin-bottom: 1.3rem;
+  border-block: 1px solid var(--line);
+}
+.project-resources a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.project-resources .icon {
+  color: var(--ink);
 }
 .detail-content .intro {
   font-size: 1.16rem;
@@ -775,7 +829,7 @@ dialog[open] {
     0.875rem/1.6 Mono,
     monospace;
 }
-.detail-links a:not(.solid) {
+.detail-note {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -818,10 +872,12 @@ dialog[open] {
 @media (hover: hover) {
   .network:hover,
   .footer-base a:hover,
-  .detail-links a:not(.solid):hover,
+  .detail-note:hover,
   .project:hover h3 button {
     color: var(--blue);
   }
+  .project-resources a:hover span:last-child,
+  .paper-doi:hover,
   .contact-email:hover {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -870,8 +926,9 @@ dialog[open] {
   .job {
     gap: 1.5rem;
   }
-  .paper-links {
-    gap: 1rem;
+  .paper-links,
+  .paper-links > div {
+    gap: 0.5rem 1rem;
   }
 }
 @media (max-width: 930px) {
@@ -918,10 +975,6 @@ dialog[open] {
   }
   .job-more {
     grid-column: 3;
-  }
-  .paper-links {
-    column-gap: 1.1rem;
-    row-gap: 0.4rem;
   }
   .research,
   .about {
@@ -1055,7 +1108,7 @@ dialog[open] {
     font-size: 1.035rem;
   }
   .footer-contact {
-    padding: 2.5rem 0;
+    padding: 2rem 0;
   }
   .footer-base {
     display: grid;
@@ -1067,12 +1120,22 @@ dialog[open] {
     grid-row: 2;
     grid-column: 1/-1;
   }
-  .socials,
-  .detail-links {
+  .socials {
     gap: 1.45rem;
   }
-  .detail-content h2 {
-    font-size: 2rem;
+  .detail-heading {
+    gap: 0.8rem;
+    padding-right: 2rem;
+  }
+  .detail-heading h2 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+  .detail-heading .project-icon {
+    width: 3rem;
+  }
+  .project-resources a {
+    font-size: 0.925rem;
+    gap: 0.55rem;
   }
   .detail-content .intro {
     font-size: 1.1rem;
@@ -1112,7 +1175,7 @@ dialog[open] {
     font-size: 0.9rem;
     gap: 6px;
   }
-  .paper-links {
+  .paper-links > div {
     column-gap: 0.9rem;
   }
   .paper-links .solid {
@@ -1142,6 +1205,18 @@ dialog[open] {
   }
   .paper-links .i-book {
     display: none;
+  }
+  .detail-content {
+    padding: 1.25rem 1rem;
+  }
+  .detail-heading .project-icon {
+    width: 2.55rem;
+  }
+  .detail-heading h2 {
+    font-size: 1.375rem;
+  }
+  .project-resources a {
+    font-size: 0.875rem;
   }
 }
 @media (min-width: 761px) and (max-width: 980px) {

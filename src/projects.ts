@@ -46,7 +46,7 @@ const core: Project = {
     ],
   ],
   stack: 'Tauri, Rust, TypeScript, SQLite, MCP, Ollama',
-  url: 'https://github.com/ricardoleal20/research-core',
+  github: 'https://github.com/ricardoleal20/research-core',
 };
 
 export const modena: Project = {
@@ -69,7 +69,8 @@ export const modena: Project = {
     ],
   ],
   stack: 'Rust, Python, Rayon, MPI',
-  url: 'https://github.com/ricardoleal20/modena',
+  github: 'https://github.com/ricardoleal20/modena',
+  website: 'https://modena.ricardoleal20.dev/',
   link: ['Validation notes', 'https://github.com/ricardoleal20/modena/blob/main/docs/VALIDATED_SCOPE.md'],
 };
 
@@ -119,8 +120,8 @@ const chopflow: Project = {
     ],
   ],
   stack: 'Rust, Tokio, SQLite, gRPC, MCP',
-  url: 'https://github.com/ricardoleal20/ChopFlow',
-  link: ['Project website', 'https://chopflow.ricardoleal20.dev/'],
+  github: 'https://github.com/ricardoleal20/ChopFlow',
+  website: 'https://chopflow.ricardoleal20.dev/',
 };
 
 export const selectedProjects = [modena, chopflow, core];

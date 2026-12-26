@@ -25,7 +25,7 @@ bun run preview
 - Edit `selectedProjects` in `src/projects.ts` to curate the personal projects. Set each project’s `github` and optional `website` URLs for its dialog. Professional case studies open from Experience. Research links to the paper, interactive SDAO demo and source code.
 - The introduction, time zone, experience, paper, biography and contact information live under `src/components/`. The hourglass shows Ricardo’s UTC−6 offset for every visitor.
 - The project icons in `public/assets/projects/` come from [MODENA](https://github.com/ricardoleal20/modena/blob/main/assets/brand/modena-icon-256.png), [ChopFlow](https://github.com/ricardoleal20/ChopFlow/blob/main/assets/icons/Assets.xcassets/AppIcon.appiconset/256.png) and [Research Core](https://github.com/ricardoleal20/research-core/blob/main/assets/icons/Assets.xcassets/AppIcon.appiconset/256.png). The same icons identify the projects in their dialogs.
-- The palette and responsive layout are in `src/index.css`. The icons, engraved illustrations, project covers, fonts and font licenses are under `public/`. Switch themes in the footer.
+- The palette and responsive layout are in `src/index.css`. The icons, engraved illustrations, project covers, fonts and font licenses are under `public/`. Switch themes in the header.
 
 ## Playing with the illustration
 

@@ -71,7 +71,6 @@ export const modena: Project = {
   stack: 'Rust, Python, Rayon, MPI',
   github: 'https://github.com/ricardoleal20/modena',
   website: 'https://modena.ricardoleal20.dev/',
-  link: ['Validation notes', 'https://github.com/ricardoleal20/modena/blob/main/docs/VALIDATED_SCOPE.md'],
 };
 
 export const valiot: Project = {

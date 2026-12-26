@@ -9,7 +9,6 @@ export interface Project {
   stack: string;
   github?: string;
   website?: string;
-  link?: [label: string, url: string];
 }
 
 export interface ProjectOpener {

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Brand } from './components/Shared';
+import { Brand, Icon } from './components/Shared';
 import { Hero } from './components/Hero';
 import { PortfolioSections } from './components/Portfolio';
 import { Footer } from './components/Footer';
@@ -29,14 +29,23 @@ export default function App() {
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <div className="signature wrap">
+      <header className="signature wrap">
         <Brand />
-      </div>
+        <button
+          type="button"
+          className="icon-btn theme"
+          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          onClick={toggleTheme}
+        >
+          <Icon name="moon" />
+          <Icon name="sun" />
+        </button>
+      </header>
       <main className="wrap" id="content">
         <Hero dark={dark} />
         <PortfolioSections onContact={openContact} />
       </main>
-      <Footer dark={dark} onTheme={toggleTheme} />
+      <Footer />
       <ContactModal ref={dialog} />
     </>
   );

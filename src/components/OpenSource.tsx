@@ -135,11 +135,6 @@ export function ProjectDetails({ project, onClose, onContact }: ProjectDetailsPr
             Get in touch
           </button>
         )}
-        {project.link && (
-          <a className="detail-note" href={project.link[1]}>
-            {project.link[0]}
-          </a>
-        )}
       </div>
     </dialog>
   );

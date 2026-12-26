@@ -1,39 +1,42 @@
 # Ricardo Leal — Portfolio
 
-Personal portfolio: technical leader & software architect, built as a single-page static app.
+[portfolio.ricardoleal20.dev](https://portfolio.ricardoleal20.dev) presents my software leadership, applied AI work and computational physics research. The site uses React, TypeScript, Vite and a Canvas 2D animation. It ships as static files and has no API keys or external font requests.
 
-## Tech stack
+## Development
 
-- **Vite + React + TypeScript**
-- **Tailwind CSS v4** and **Motion** (GSAP + `motion/react`) for animations
-- Package manager: **Bun**
+Use Bun and a current Node.js LTS release.
 
-## What was done
-
-The portfolio was redesigned and migrated from a Reflex/static-HTML site to a
-Vite + React app. Key changes:
-
-- **CI/CD on GitHub Pages**: a `.github/workflows/publish_on_git_pages.yml`
-  workflow installs dependencies, runs `vite build`, and publishes the `dist/`
-  output to GitHub Pages **on every push to `main`**.
-- **Relative asset base** (`base: './'` in `vite.config.ts`) so the build works
-  both on the project page (`https://<user>.github.io/portfolio/`) and on a
-  custom domain.
-- **App photo**: the About section shows the *Gato* photo
-  (`src/assets/images/gato.jpeg`), and the favicon shipped in `assets/` is
-  restored via `public/favicon.ico`.
-
-## Local development
-
-```bash
-bun install        # install dependencies
-bun run dev        # start the dev server on http://localhost:3000
-bun run build      # production build → dist/
-bun run preview    # serve the production build locally
-bun run lint       # TypeScript type-check (tsc --noEmit)
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-## Deploy
+The development server runs at http://localhost:3000. Before opening a pull request, run the following checks.
 
-Every push to `main` triggers the Pages workflow: build → upload `dist/` →
-deploy. No manual steps required.
+```sh
+bun run lint
+bun test
+bun run build
+bun run preview
+```
+
+## Editing the portfolio
+
+- Edit `selectedProjects` in `src/projects.ts` to curate the personal projects. Professional case studies open from Experience. The paper and SDAO source live under Research.
+- The introduction, experience, paper, biography and contact information live under `src/components/`.
+- The palette and responsive layout are in `src/index.css`. The icons, engraved illustrations, project covers, fonts and font licenses are under `public/`. Switch themes in the footer.
+
+## Playing with the illustration
+
+Move over the scene to guide the cat's gaze and draw particles toward the pointer. Tap the wave to send out a burst, or touch her head to make her blink and flick her tail. Drag the blue sphere and release it so she bats it back. The **play with gravity** button also tosses the sphere using a keyboard, mouse or touch.
+
+The six-second loop uses a layered engraving, articulated joints, projected orbits and a seeded particle ribbon. It is a choreographed illustration. No GIF or video player is required.
+
+- `src/animation/scene.js` draws the pose and particles using a shared clock.
+- `src/animation/interaction.ts` tracks gestures and aims a released sphere at the moving paw.
+- `src/animation/controller.ts` manages input, themes, rendering and lifecycle. The animation runs continuously. Offscreen frames are skipped and the clock catches up on return. Reduced motion slows the loop. Vertical scrolling remains available outside the draggable sphere.
+- `tests/scene.test.js` checks loop continuity, limb lengths, contacts, taps, dragging, release, recovery and the keyboard action.
+
+## Deployment
+
+The existing Pages workflow builds and publishes `dist/` on pushes to `main`. A feature branch or pull request alone does not change the live site. Vite's relative base supports both the custom domain and the GitHub Pages project path.

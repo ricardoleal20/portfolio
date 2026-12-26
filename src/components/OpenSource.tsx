@@ -4,37 +4,29 @@ import type { Project, ProjectOpener } from '../types/portfolio';
 import { CloseDialog, dismissOnBackdrop } from './ContactModal';
 import { asset, Icon } from './Shared';
 
-function ProjectCover({ id, detail = false }: { id: string; detail?: boolean }) {
-  return (
-    <div className={`${detail ? 'detail-cover' : 'cover'} ${id}`}>
-      <img loading="lazy" src={asset(`assets/${id}.svg`)} width="800" height="480" alt="" />
-    </div>
-  );
-}
-
-export function SelectedWork({ onProject }: ProjectOpener) {
+export function Projects({ onProject }: ProjectOpener) {
   return (
     <section className="work section" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
+      <h2 id="work-title">Projects I’ve built</h2>
       <div className="gallery">
         {selectedProjects.map((project) => (
           <article key={project.id} className="project">
-            <ProjectCover id={project.id} />
-            <div className="project-meta">
-              {project.org}
-              <span> / </span>
-              {project.type}
+            <div className="project-heading">
+              <span className={`project-icon ${project.id}`}>
+                <img src={asset(`assets/projects/${project.id}.png`)} width="256" height="256" alt="" />
+              </span>
+              <h3>
+                <button
+                  type="button"
+                  data-project={project.id}
+                  aria-haspopup="dialog"
+                  onClick={() => onProject(project)}
+                >
+                  {project.title} <Icon name="plus" />
+                </button>
+              </h3>
+              <div className="project-meta">{project.type}</div>
             </div>
-            <h3>
-              <button
-                type="button"
-                data-project={project.id}
-                aria-haspopup="dialog"
-                onClick={() => onProject(project)}
-              >
-                {project.title} <Icon name="plus" />
-              </button>
-            </h3>
             <p>{project.summary}</p>
           </article>
         ))}
@@ -71,7 +63,9 @@ export function ProjectDetails({ project, onClose, onContact }: ProjectDetailsPr
       onClick={dismissOnBackdrop}
     >
       <CloseDialog />
-      <ProjectCover id={project.id} detail />
+      <div className="detail-cover">
+        <img src={asset(`assets/${project.id}.svg`)} width="800" height="480" alt="" />
+      </div>
       <div className="detail-content">
         <p className="project-meta">
           {project.org}

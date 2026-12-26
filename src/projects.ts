@@ -32,7 +32,7 @@ const core: Project = {
   org: 'Open source',
   type: 'AI agents',
   summary:
-    'I built a Mac app that links AI reviews back to the papers in my library so I can decide what to read next.',
+    'A Mac app that helps me decide what to read next by linking AI reviews to the papers in my Zotero library.',
   intro:
     'A literature search gives me a long list of papers. The hard part is deciding which ones deserve a careful read and remembering why I saved them.',
   parts: [
@@ -55,7 +55,7 @@ export const modena: Project = {
   org: 'Open source',
   type: 'Computational physics',
   summary:
-    'I built a molecular dynamics engine in Rust and a browser interface to watch atoms move as the simulation runs.',
+    'A molecular dynamics engine in Rust. Its browser interface lets you watch atoms move as the simulation runs.',
   intro:
     'When I worked on molecular dynamics at UANL, I used Python and LAMMPS on a computing cluster. Building my own engine lets me study the numerical choices behind a trajectory.',
   parts: [
@@ -105,7 +105,7 @@ const chopflow: Project = {
   org: 'Open source',
   type: 'Agent infrastructure',
   summary:
-    'I built a Rust task queue that matches AI agents’ jobs to available CPU and GPU workers and retries interrupted work.',
+    'A task queue that routes AI agents’ jobs to CPU and GPU workers and retries interrupted tasks.',
   intro:
     'An agent can request a long-running job in seconds. If a worker goes offline halfway through, someone still needs to know who owns the job and whether it should run again.',
   parts: [
